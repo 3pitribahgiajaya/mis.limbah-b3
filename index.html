@@ -87,4 +87,4 @@ async function logout(){await db.auth.signOut();location.reload()}
 <script src="./workflow.js?v=20261202-2"></script>
 <script src="./contracttransport.js?v=20261202-1"></script>
 <script src="./analysis.js?v=20261202-1"></script>
-</body></html>
+<script>document.addEventListener('click',function(e){var b=e.target.closest('.side button');if(!b)return;document.querySelectorAll('.side button').forEach(function(x){x.classList.remove('active')});b.classList.add('active')});</script></body></html>
