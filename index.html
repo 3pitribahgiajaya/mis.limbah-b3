@@ -26,7 +26,7 @@ const pages={waste:'Data Limbah B3, Non-B3, dan infeksius',sampling:'Penjadwalan
 function page(p){$('dashboard').style.display=p==='dashboard'?'block':'none';$('customers').style.display=p==='customers'?'block':'none';$('placeholder').style.display=pages[p]?'block':'none';$('title').textContent=p==='dashboard'?'Dashboard':p==='customers'?'Prospek & Customer':p; $('sub').textContent=pages[p]||'Ringkasan CRM BEN AI';$('ptitle').textContent=p;$('pdesc').textContent=pages[p]||'';if(p==='customers')customers();if(p==='dashboard')dashboard()}
 async function logout(){await db.auth.signOut();location.reload()}
 (async()=>{try{await init();let {data:{session}}=await db.auth.getSession();if(session)await boot(session.user);else $('loginmsg').textContent='Layanan login siap. Silakan masuk.'}catch(e){$('loginmsg').textContent='Gagal menghubungkan layanan: '+e.message+'. Pastikan membuka aplikasi melalui HTTPS.'}})();
-</script><script src="./modules.js?v=20261202-4"></script>
+</script><script src="./modules.js?v=20261202-5"></script>
 <script src="./quotes.js?v=20261202-2"></script>
 <script src="./adminmodules.js?v=20261202-2"></script>
 <script src="./workflow.js?v=20261202-2"></script>
