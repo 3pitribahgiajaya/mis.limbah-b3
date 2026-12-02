@@ -43,7 +43,7 @@ async function customerPage(){
  ensureCustomerExtras();
  const {data,error}=await db.from('crm_accounts').select('id,company_name,industry,contact_name,phone,lifecycle_status,city,estimated_value,estimated_monthly_volume,owner_id').order('created_at',{ascending:false});
  if(error){showMsg('Gagal memuat customer: '+error.message);return}
- $('rows').innerHTML=(data||[]).map(x=>'<tr><td>'+esc(x.company_name)+'</td><td>'+esc(x.industry||'—')+'</td><td>'+esc(x.contact_name||'—')+'</td><td>'+esc(x.phone||'—')+'</td><td><span class="status-tag">'+esc(x.lifecycle_status)+'</span></td><td>'+esc(x.city||'—')+'</td><td>'+rupiah(x.estimated_value)+'</td><td><button class="smallbtn" data-account="'+x.id+'">Aktivitas</button></td></tr>').join('')||'<tr><td colspan="8">Belum ada data</td></tr>';
+ const head=document.querySelector('#customers table thead tr');if(head)head.innerHTML='<th>Perusahaan</th><th>Industri</th><th>PIC</th><th>Telepon</th><th>Status</th><th>Kota</th><th>Potensi Nilai</th><th>Histori</th>';\n $('rows').innerHTML=(data||[]).map(x=>'<tr><td>'+esc(x.company_name)+'</td><td>'+esc(x.industry||'—')+'</td><td>'+esc(x.contact_name||'—')+'</td><td>'+esc(x.phone||'—')+'</td><td><span class="status-tag">'+esc(x.lifecycle_status)+'</span></td><td>'+esc(x.city||'—')+'</td><td>'+rupiah(x.estimated_value)+'</td><td><button class="smallbtn" data-account="'+x.id+'">Aktivitas</button></td></tr>').join('')||'<tr><td colspan="8">Belum ada data</td></tr>';
  document.querySelectorAll('[data-account]').forEach(b=>b.onclick=()=>{$('activityAccount').value=b.dataset.account;loadActivityHistory();$('activityAccount').scrollIntoView({behavior:'smooth',block:'center'})});
  await fillAccounts();
 }
