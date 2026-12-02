@@ -28,7 +28,7 @@ async function logout(){await db.auth.signOut();location.reload()}
 (async()=>{try{await init();let {data:{session}}=await db.auth.getSession();if(session)await boot(session.user);else $('loginmsg').textContent='Layanan login siap. Silakan masuk.'}catch(e){$('loginmsg').textContent='Gagal menghubungkan layanan: '+e.message+'. Pastikan membuka aplikasi melalui HTTPS.'}})();
 </script><script src="./modules.js?v=20261202-4"></script>
 <script src="./quotes.js?v=20261202-2"></script>
-<script src="./adminmodules.js?v=20261202-1"></script>
+<script src="./adminmodules.js?v=20261202-2"></script>
 <script src="./workflow.js?v=20261202-2"></script>
 <script src="./contracttransport.js?v=20261202-1"></script>
 <script src="./analysis.js?v=20261202-1"></script>
