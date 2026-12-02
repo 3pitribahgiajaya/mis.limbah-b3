@@ -50,6 +50,7 @@ async function customerPage(){
 }
 async function wastePage(){
  $('dashboard').style.display='none';$('customers').style.display='none';$('placeholder').style.display='none';
+ const samplingSection=$('samplingModule');if(samplingSection)samplingSection.style.display='none';
  let sec=$('wasteModule');
  if(!sec){sec=document.createElement('section');sec.id='wasteModule';$('placeholder').after(sec)}
  sec.style.display='block';
@@ -68,6 +69,7 @@ async function wastePage(){
 
 async function samplingPage(){
  $('dashboard').style.display='none';$('customers').style.display='none';$('placeholder').style.display='none';
+ const wasteSection=$('wasteModule');if(wasteSection)wasteSection.style.display='none';
  let sec=$('samplingModule');if(!sec){sec=document.createElement('section');sec.id='samplingModule';$('placeholder').after(sec)}sec.style.display='block';
  const {data:accounts,error:ae}=await db.from('crm_accounts').select('id,company_name').order('company_name');
  const {data:wastes,error:we}=await db.from('crm_waste_streams').select('id,account_id,waste_name,waste_category,unit').order('created_at',{ascending:false});
