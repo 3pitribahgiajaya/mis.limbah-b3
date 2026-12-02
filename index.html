@@ -2,6 +2,59 @@
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BEN AI CRM Limbah B3</title>
 <style>
 :root{font-family:system-ui,Arial;color:#203040;background:#f3f6fa}*{box-sizing:border-box}body{margin:0}button,input,select,textarea{font:inherit}button{border:0;border-radius:8px;padding:10px 14px;background:#176b87;color:white;cursor:pointer}.muted{color:#718096;font-size:13px}.card{background:white;border:1px solid #e4eaf0;border-radius:13px;padding:18px;margin:12px 0}.login{min-height:100vh;display:grid;place-items:center;background:#102a43;padding:18px}.login .card{width:min(420px,100%);padding:28px}label{display:block;margin:12px 0 5px;font-size:12px;color:#718096}input,select,textarea{width:100%;padding:11px;border:1px solid #dce4eb;border-radius:8px}#app{display:none}.side{position:fixed;inset:0 auto 0 0;width:220px;background:#102a43;color:white;padding:16px}.side button{display:block;width:100%;text-align:left;margin:5px 0;background:transparent;color:#d9e5ef}.main{margin-left:220px;padding:22px;max-width:1400px}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.metric{font-size:25px;font-weight:800}.form{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}.full{grid-column:1/-1}.table{overflow:auto}table{border-collapse:collapse;width:100%;font-size:13px}td,th{text-align:left;padding:10px;border-bottom:1px solid #e4eaf0}#msg{padding:10px;background:#fff1d6;border-radius:8px;display:none}@media(max-width:760px){.side{width:60px;padding:8px}.side strong{display:none}.side button{font-size:0;text-align:center}.side button:after{content:attr(data-short);font-size:12px}.main{margin-left:60px;padding:10px}.metrics{grid-template-columns:1fr 1fr}.form{grid-template-columns:1fr}.full{grid-column:auto}}
+
+/* BENAI_ELEGANT_THEME_V1 */
+:root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#172b3a;background:#f4f7f8;font-synthesis:none;text-rendering:optimizeLegibility;--ink:#172b3a;--muted:#718096;--navy:#102d3b;--navy2:#153f4b;--teal:#168477;--teal-dark:#106c62;--line:#e3ebea;--surface:#fff;--canvas:#f4f7f8;--shadow:0 8px 26px rgba(20,48,57,.06)}
+body{background:var(--canvas);color:var(--ink);letter-spacing:.005em}
+button{background:linear-gradient(135deg,var(--teal),var(--teal-dark));border-radius:10px;padding:10px 16px;font-weight:650;box-shadow:0 3px 8px rgba(22,132,119,.14);transition:transform .16s ease,box-shadow .16s ease,filter .16s ease}
+button:hover{filter:brightness(1.04);transform:translateY(-1px);box-shadow:0 6px 14px rgba(22,132,119,.2)}
+button:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.card,.module-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;margin:14px 0;box-shadow:var(--shadow)}
+.card h3,.module-card h3{font-size:16px;letter-spacing:-.015em;color:#183846;margin:0 0 14px;font-weight:750}
+.login{background:radial-gradient(ellipse at 18% 12%,rgba(49,150,135,.3),transparent 38%),linear-gradient(145deg,#102d3b,#163e49 62%,#0f5c57);padding:24px}
+.login .card{width:min(440px,100%);padding:34px;border:1px solid rgba(255,255,255,.7);border-radius:22px;box-shadow:0 24px 70px rgba(0,0,0,.2)}
+.login h2{font-size:27px;letter-spacing:-.04em}
+.login .muted{line-height:1.65}
+label{font-size:12px;font-weight:700;letter-spacing:.025em;color:#526875;margin:13px 0 6px}
+input,select,textarea{background:#fff;border:1px solid #dce6e5;border-radius:10px;padding:11px 12px;color:#203744;outline:none;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{border-color:#39a99b;box-shadow:0 0 0 3px rgba(57,169,155,.13)}
+input::placeholder,textarea::placeholder{color:#9aa9ae}
+textarea{min-height:88px;resize:vertical}
+.side{width:248px;background:linear-gradient(180deg,#102d3b,#123c46 70%,#104d4b);padding:22px 14px;border-right:1px solid rgba(255,255,255,.08);box-shadow:8px 0 28px rgba(15,45,58,.08);overflow-y:auto}
+.side strong{display:block;font-size:18px;line-height:1.35;letter-spacing:-.03em;padding:5px 10px 22px;color:#fff}
+.side strong small{font-size:9px;letter-spacing:.18em;color:#9bc8c0;font-weight:700}
+.side button{display:flex;align-items:center;min-height:42px;margin:4px 0;padding:10px 12px;border-radius:10px;color:#d3e4e3;font-size:13px;font-weight:550;box-shadow:none;background:transparent;transition:background .15s,color .15s,transform .15s}
+.side button:hover{background:rgba(255,255,255,.1);color:#fff;box-shadow:none;transform:translateX(2px)}
+.side button.active{background:rgba(73,181,163,.2);color:#fff;box-shadow:inset 3px 0 #62c9b7}
+.main{margin-left:248px;padding:28px 30px 44px;max-width:none;min-height:100vh}
+.main>header{position:sticky;top:0;z-index:50;background:rgba(244,247,248,.9);backdrop-filter:blur(14px);padding:10px 0 16px;margin:-10px 0 14px;border-bottom:1px solid rgba(222,233,231,.8)}
+#title{font-size:25px;letter-spacing:-.04em;color:#173744;margin:0 0 4px;font-weight:780}
+#sub{margin:0;color:#788c91;font-size:13px}
+#who{font-size:12px;color:#52716f;font-weight:650;margin-right:10px}
+.metrics{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.metric{font-size:27px;letter-spacing:-.04em;color:#173f49;font-weight:780;margin-top:7px}
+.metrics .card{position:relative;overflow:hidden;min-height:108px}
+.metrics .card:after{content:"";position:absolute;width:76px;height:76px;border-radius:50%;background:rgba(48,163,145,.07);right:-18px;bottom:-25px}
+.form{gap:8px 16px}
+.table{border:1px solid var(--line);border-radius:12px;background:#fff}
+table{font-size:12.5px;min-width:650px}
+th{position:sticky;top:0;background:#f2f7f6;color:#526b70;font-size:11px;text-transform:uppercase;letter-spacing:.055em;font-weight:750}
+td,th{padding:12px 13px;border-bottom:1px solid #edf1f0}
+tbody tr:hover{background:#f8fbfa}
+.smallbtn{padding:7px 10px;font-size:11px;border-radius:8px}
+.status-tag{border-radius:999px;background:#e5f5f0;color:#147763;font-weight:700;padding:5px 9px}
+#msg{margin:10px 0 14px;background:#fff8e8;border:1px solid #f2dfb4;color:#805b19;border-radius:10px;padding:11px 14px;font-size:13px}
+.benai-combo-input{border-radius:10px;min-height:44px}
+.benai-combo-list{border-color:#dce7e4;border-radius:12px;box-shadow:0 14px 34px rgba(20,48,57,.16)}
+.benai-combo-option{padding:12px 14px;font-size:13px;color:#29454e}
+.benai-combo-option:hover,.benai-combo-option.active{background:#edf7f4}
+@media(max-width:900px){.side{width:210px}.main{margin-left:210px;padding:20px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+ .side{width:64px;padding:12px 7px}.side strong{font-size:0;padding:7px 0 18px;text-align:center}.side strong:before{content:"B";font-size:20px;color:#fff;display:block}.side strong small{display:none}
+ .side button{justify-content:center;padding:10px 4px;min-height:43px;font-size:0}.side button:after{font-size:11px;font-weight:750}
+ .main{margin-left:64px;padding:14px 12px 28px}.main>header{align-items:flex-start!important;gap:8px}.main>header>div:last-child{display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-end}#title{font-size:21px}.metrics{grid-template-columns:1fr 1fr;gap:8px}.metrics .card{padding:13px;min-height:94px}.metric{font-size:22px}.card,.module-card{padding:14px;border-radius:13px;margin:10px 0}.form{grid-template-columns:1fr}.full{grid-column:auto}table{min-width:600px}
+}
+@media(max-width:390px){.main{padding:12px 8px 24px}.metrics{grid-template-columns:1fr 1fr}.metric{font-size:19px}}
 </style></head><body>
 <section id="login" class="login"><div class="card"><h2 style="color:#176b87;margin:0">BEN AI CRM</h2><p class="muted">Manajemen Penjualan & Operasional Limbah B3</p><div id="loginmsg" class="muted"></div><form id="loginform"><label>Email terdaftar</label><input id="email" type="email" required><label>Password</label><input id="password" type="password" required><button style="width:100%;margin-top:18px">Masuk</button></form><p class="muted">Akses hanya untuk pengguna yang terdaftar dan aktif.</p></div></section>
 <div id="app"><aside class="side"><strong>BEN AI CRM<br><small>WASTE MANAGEMENT</small></strong><button data-short="DB" onclick="page('dashboard')">Dashboard</button><button data-short="CU" onclick="page('customers')">Prospek & Customer</button><button data-short="LB" onclick="page('waste')">Data Limbah</button><button onclick="page('progress')">Progress</button><button data-short="AP" onclick="page('approval')">Approval Plan</button><button data-short="MD" onclick="page('master')">Master Data</button><button data-short="SA" onclick="page('sampling')">Sampling & Lab</button><button data-short="AN" onclick="page('analysis')">Analisa</button><button data-short="QT" onclick="page('quotes')">Penawaran</button><button data-short="PK" onclick="page('contracts')">PKS</button><button data-short="OP" onclick="page('transport')">Pengangkutan</button><button data-short="RP" onclick="page('reports')">Laporan</button><button data-short="US" onclick="page('users')">Pengguna</button></aside>
@@ -28,7 +81,7 @@ const pages={waste:'Data Limbah B3, Non-B3, dan infeksius',sampling:'Penjadwalan
 function page(p){$('dashboard').style.display=p==='dashboard'?'block':'none';$('customers').style.display=p==='customers'?'block':'none';$('placeholder').style.display=pages[p]?'block':'none';$('title').textContent=p==='dashboard'?'Dashboard':p==='customers'?'Prospek & Customer':p; $('sub').textContent=pages[p]||'Ringkasan CRM BEN AI';$('ptitle').textContent=p;$('pdesc').textContent=pages[p]||'';if(p==='customers')customers();if(p==='dashboard')dashboard()}
 async function logout(){await db.auth.signOut();location.reload()}
 (async()=>{try{await init();let {data:{session}}=await db.auth.getSession();if(session)await boot(session.user);else $('loginmsg').textContent='Layanan login siap. Silakan masuk.'}catch(e){$('loginmsg').textContent='Gagal menghubungkan layanan: '+e.message+'. Pastikan membuka aplikasi melalui HTTPS.'}})();
-</script><script src="./modules.js?v=20261202-7"></script>
+</script><script src="./modules.js?v=20261202-8"></script>
 <script src="./quotes.js?v=20261202-2"></script>
 <script src="./adminmodules.js?v=20261202-2"></script>
 <script src="./workflow.js?v=20261202-2"></script>
