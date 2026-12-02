@@ -65,6 +65,26 @@ async function wastePage(){
  };
  $('wasteSearch').oninput=loadWasteRows;await loadWasteRows();
 }
+
+async function samplingPage(){
+ $('dashboard').style.display='none';$('customers').style.display='none';$('placeholder').style.display='none';
+ let sec=$('samplingModule');if(!sec){sec=document.createElement('section');sec.id='samplingModule';$('placeholder').after(sec)}sec.style.display='block';
+ const {data:accounts,error:ae}=await db.from('crm_accounts').select('id,company_name').order('company_name');
+ const {data:wastes,error:we}=await db.from('crm_waste_streams').select('id,account_id,waste_name,waste_category,unit').order('created_at',{ascending:false});
+ if(ae||we){showMsg('Gagal memuat data referensi sampling: '+(ae?.message||we?.message));return}
+ sec.innerHTML='<div class="module-card"><h3>Jadwalkan Sampling & Laboratorium</h3><form id="samplingForm" class="module-grid"><div class="full"><label>Customer *</label><select name="account_id" id="samplingAccount" required><option value="">Pilih customer</option>'+(accounts||[]).map(a=>'<option value="'+a.id+'">'+esc(a.company_name)+'</option>').join('')+'</select></div><div class="full"><label>Jenis Limbah *</label><select name="waste_stream_id" id="samplingWaste"><option value="">Pilih customer terlebih dahulu</option></select></div><div><label>Nomor Sampling</label><input name="sampling_number" placeholder="Nomor internal"></div><div><label>Jadwal Sampling</label><input name="scheduled_at" type="datetime-local"></div><div><label>Petugas Sampling</label><input name="sampler_name"></div><div><label>Laboratorium</label><input name="laboratory_name"></div><div class="full"><label>Parameter Uji (pisahkan dengan koma)</label><textarea name="test_parameters" rows="2" placeholder="Contoh: pH, kadar air, flash point"></textarea><p class="hint">Parameter ditentukan sesuai karakteristik limbah, tujuan pengujian, dan kebutuhan laboratorium.</p></div><div class="full"><label>Catatan</label><textarea name="result_summary" rows="2"></textarea></div><div class="full"><button>Simpan Jadwal Sampling</button></div></form></div><div class="module-card"><h3>Daftar Sampling & Hasil Lab</h3><div class="table-wrap"><table><thead><tr><th>Customer</th><th>Limbah</th><th>No. Sampling</th><th>Jadwal</th><th>Petugas</th><th>Laboratorium</th><th>Status</th><th>Parameter</th></tr></thead><tbody id="samplingRows"></tbody></table></div></div>';
+ const wa= $('samplingWaste'), ac=$('samplingAccount');
+ function fillWaste(){wa.innerHTML='<option value="">Pilih jenis limbah</option>'+(wastes||[]).filter(w=>w.account_id===ac.value).map(w=>'<option value="'+w.id+'">'+esc(w.waste_name)+' ('+esc(w.waste_category)+')</option>').join('')}
+ ac.onchange=fillWaste;fillWaste();
+ $('samplingForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.currentTarget);const params=String(f.get('test_parameters')||'').split(',').map(x=>x.trim()).filter(Boolean).map(name=>({name}));const payload={account_id:f.get('account_id'),waste_stream_id:f.get('waste_stream_id')||null,sampling_number:f.get('sampling_number')||null,scheduled_at:f.get('scheduled_at')?new Date(f.get('scheduled_at')).toISOString():null,sampler_name:f.get('sampler_name')||null,laboratory_name:f.get('laboratory_name')||null,test_parameters:params,result_summary:f.get('result_summary')||null,status:'planned',created_by:user.id};const {error}=await db.from('crm_sampling').insert(payload);if(error){showMsg('Gagal menyimpan jadwal sampling: '+error.message);return}showMsg('Jadwal sampling berhasil disimpan.');e.currentTarget.reset();fillWaste();await loadSamplingRows()};
+ await loadSamplingRows();
+}
+async function loadSamplingRows(){
+ const {data,error}=await db.from('crm_sampling').select('sampling_number,scheduled_at,sampler_name,laboratory_name,status,test_parameters,crm_accounts(company_name),crm_waste_streams(waste_name)').order('created_at',{ascending:false});
+ if(error){showMsg('Gagal memuat sampling: '+error.message);return}
+ $('samplingRows').innerHTML=(data||[]).map(x=>'<tr><td>'+esc(x.crm_accounts?.company_name||'—')+'</td><td>'+esc(x.crm_waste_streams?.waste_name||'—')+'</td><td>'+esc(x.sampling_number||'—')+'</td><td>'+(x.scheduled_at?esc(new Date(x.scheduled_at).toLocaleString('id-ID')):'—')+'</td><td>'+esc(x.sampler_name||'—')+'</td><td>'+esc(x.laboratory_name||'—')+'</td><td><span class="status-tag">'+esc(x.status)+'</span></td><td>'+esc((x.test_parameters||[]).map(p=>p.name||p).join(', '))+'</td></tr>').join('')||'<tr><td colspan="8">Belum ada jadwal sampling.</td></tr>';
+}
+
 async function loadWasteRows(){
  const {data,error}=await db.from('crm_waste_streams').select('id,waste_name,waste_code,waste_category,packaging_type,estimated_quantity,unit,density_kg_per_l,proposed_service,crm_accounts(company_name)').order('created_at',{ascending:false});
  if(error){showMsg('Gagal memuat data limbah: '+error.message);return}
@@ -74,6 +94,8 @@ async function loadWasteRows(){
 }
 window.page=function(p){
  if(p==='waste'){ $('title').textContent='Data Limbah';$('sub').textContent='Master limbah B3, Non-B3, dan infeksius';wastePage();return}
+ if(p==='sampling'){ $('title').textContent='Sampling & Lab';$('sub').textContent='Jadwal sampling, parameter uji, dan hasil laboratorium';samplingPage();return}
+ const sm=$('samplingModule');if(sm)sm.style.display='none';
  const w=$('wasteModule');if(w)w.style.display='none';
  if(p==='customers'){basePage(p);setTimeout(customerPage,150);return}
  basePage(p);
