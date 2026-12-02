@@ -109,3 +109,43 @@ window.page=function(p){
 };
 document.addEventListener('DOMContentLoaded',()=>{const f=$('customerForm');if(f){f.addEventListener('submit',()=>setTimeout(customerPage,500));}});
 })();
+
+/* BENAI_SEARCHABLE_SELECT_V1: searchable dropdown for master/reference selects */
+(function(){
+ const style=document.createElement('style');
+ style.textContent='.benai-combo{position:relative;width:100%}.benai-combo-input{width:100%;min-height:44px;background:#fff}.benai-combo-list{position:absolute;z-index:9999;top:calc(100% + 4px);left:0;right:0;max-height:260px;overflow:auto;background:#fff;border:1px solid #d7e0e8;border-radius:12px;box-shadow:0 12px 28px rgba(16,42,67,.18);display:none}.benai-combo.open .benai-combo-list{display:block}.benai-combo-option{padding:12px;border-bottom:1px solid #edf1f4;cursor:pointer;line-height:1.35}.benai-combo-option:last-child{border-bottom:0}.benai-combo-option.active,.benai-combo-option:active{background:#e8f4ef}.benai-combo-empty{padding:12px;color:#9b2c2c;font-size:13px}.benai-combo-hint{font-size:11px;color:#718096;margin-top:4px}select.benai-native-select{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;left:-10000px!important}';
+ document.head.appendChild(style);
+ const shouldEnhance=s=>{
+  if(!s||s.dataset.benaiCombo||s.multiple||s.disabled||s.closest('[data-no-autocomplete]'))return false;
+  const key=((s.id||'')+' '+(s.name||'')).toLowerCase();
+  const ref=/(account|customer|registration|regist|waste|limbah|facility|fasilitas|laboratory|lab|approver|pic|vehicle|armada|driver|pengemudi|master)/.test(key);
+  return ref||s.options.length>=6;
+ };
+ function enhance(s){
+  if(!shouldEnhance(s))return;
+  s.dataset.benaiCombo='1';const required=s.required;s.required=false;s.classList.add('benai-native-select');
+  const wrap=document.createElement('div');wrap.className='benai-combo';
+  const input=document.createElement('input');input.type='text';input.className='benai-combo-input';input.autocomplete='off';input.placeholder=s.selectedOptions[0]?.textContent?.trim()||'Ketik untuk mencari...';input.setAttribute('aria-label','Cari pilihan');
+  if(required)input.required=true;
+  const list=document.createElement('div');list.className='benai-combo-list';list.setAttribute('role','listbox');
+  s.parentNode.insertBefore(wrap,s);wrap.append(input,list);wrap.append(s);
+  const options=()=>Array.from(s.options).filter(o=>o.value&&!o.disabled);
+  function render(q=''){
+   const term=q.trim().toLocaleLowerCase('id');const found=options().filter(o=>o.textContent.toLocaleLowerCase('id').includes(term)).slice(0,80);
+   list.innerHTML=found.length?found.map((o,i)=>'<div class="benai-combo-option" role="option" data-value="'+String(o.value).replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'" data-index="'+i+'">'+o.textContent.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')+'</div>').join(''):'<div class="benai-combo-empty">Data tidak ditemukan. Periksa Master Data atau kata kunci.</div>';
+   wrap.classList.add('open');
+  }
+  function choose(value){s.value=value;const opt=s.selectedOptions[0];input.value=opt?opt.textContent.trim():'';input.setCustomValidity('');wrap.classList.remove('open');s.dispatchEvent(new Event('change',{bubbles:true}));s.dispatchEvent(new Event('input',{bubbles:true}));}
+  input.addEventListener('focus',()=>render(input.value));input.addEventListener('input',()=>{s.value='';input.setCustomValidity(required?'Pilih salah satu data dari daftar.':'');render(input.value)});
+  list.addEventListener('click',e=>{const item=e.target.closest('[data-value]');if(item)choose(item.dataset.value)});
+  input.addEventListener('keydown',e=>{if(e.key==='Escape'){wrap.classList.remove('open');return}if(e.key==='Enter'){const first=list.querySelector('[data-value]');if(first){e.preventDefault();choose(first.dataset.value)}}});
+  document.addEventListener('click',e=>{if(!wrap.contains(e.target))wrap.classList.remove('open')});
+  s.addEventListener('change',()=>{const opt=s.selectedOptions[0];if(opt)input.value=opt.textContent.trim();else if(!input.matches(':focus'))input.value=''});
+  if(s.value)input.value=s.selectedOptions[0]?.textContent.trim()||'';
+  const observer=new MutationObserver(()=>{if(s.value&&s.selectedOptions[0])input.value=s.selectedOptions[0].textContent.trim()});
+  observer.observe(s,{childList:true,subtree:true});
+ }
+ function scan(root){if(root.matches?.('select'))enhance(root);root.querySelectorAll?.('select').forEach(enhance)}
+ const start=()=>{scan(document);new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1)scan(n)}))).observe(document.body,{childList:true,subtree:true})};
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
