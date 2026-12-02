@@ -35,5 +35,25 @@ async function renderQuotes(){
  await loadQuotes();
 }
 function show(s){const m=$('msg');if(m){m.textContent=s;m.style.display='block'}else alert(s)}
-async function loadQuotes(){const {data,error}=await db.from('crm_quotations').select('id,quotation_number,issued_at,total_amount,status,crm_accounts(company_name)').order('created_at',{ascending:false}).limit(100);if(error){show('Gagal memuat daftar penawaran: '+error.message);return}$('quoteRows').innerHTML=(data||[]).map(q=>'<tr><td>'+esc(q.quotation_number)+'</td><td>'+esc(q.crm_accounts?.company_name||'—')+'</td><td>'+esc(q.issued_at)+'</td><td>'+money(q.total_amount)+'</td><td><select data-qstatus="'+q.id+'">'+['draft','pending_approval','sent','accepted','rejected'].map(v=>'<option '+(q.status===v?'selected':'')+'>'+v+'</option>').join('')+'</select></td><td><button type="button" class="smallbtn" data-quote="'+q.id+'">Lihat item</button> <button type="button" class="smallbtn" data-qsave="'+q.id+'">Update status</button></td></tr>').join('')||'<tr><td colspan="6">Belum ada penawaran.</td></tr>';document.querySelectorAll('[data-quote]').forEach(b=>b.onclick=async()=>{const {data,error}=await db.from('crm_quotation_items').select('service_type,description,quantity,unit,unit_price,line_total').eq('quotation_id',b.dataset.quote);if(error){show(error.message);return}alert((data||[]).map(i=>i.service_type+' · '+(i.description||'')+' · '+i.quantity+' '+i.unit+' × '+money(i.unit_price)+' = '+money(i.line_total)).join('\\n')||'Item belum tersedia')});document.querySelectorAll('[data-qsave]').forEach(b=>b.onclick=async()=>{const status=document.querySelector('[data-qstatus="'+b.dataset.qsave+'"]').value;const {error}=await db.from('crm_quotations').update({status,updated_at:new Date().toISOString()}).eq('id',b.dataset.qsave);if(error){show('Gagal memperbarui status: '+error.message);return}show('Status penawaran diperbarui. Progress registrasi mengikuti status proses.');await loadQuotes()});
+async function loadQuotes(){
+ const {data,error}=await db.from('crm_quotations').select('id,quotation_number,issued_at,total_amount,status,crm_accounts(company_name)').order('created_at',{ascending:false}).limit(100);
+ if(error){show('Gagal memuat daftar penawaran: '+error.message);return}
+ $('quoteRows').innerHTML=(data||[]).map(q=>{
+  const opts=['draft','pending_approval','sent','accepted','rejected'].map(v=>'<option value="'+v+'" '+(q.status===v?'selected':'')+'>'+v+'</option>').join('');
+  return '<tr><td>'+esc(q.quotation_number)+'</td><td>'+esc(q.crm_accounts?.company_name||'—')+'</td><td>'+esc(q.issued_at)+'</td><td>'+money(q.total_amount)+'</td><td><select data-qstatus="'+q.id+'">'+opts+'</select></td><td><button type="button" class="smallbtn" data-quote="'+q.id+'">Lihat item</button> <button type="button" class="smallbtn" data-qsave="'+q.id+'">Update status</button></td></tr>';
+ }).join('')||'<tr><td colspan="6">Belum ada penawaran.</td></tr>';
+ document.querySelectorAll('[data-quote]').forEach(b=>b.onclick=async()=>{
+  const {data,error}=await db.from('crm_quotation_items').select('service_type,description,quantity,unit,unit_price,line_total').eq('quotation_id',b.dataset.quote);
+  if(error){show(error.message);return}
+  alert((data||[]).map(x=>x.service_type+' · '+(x.description||'')+' · '+x.quantity+' '+x.unit+' × '+money(x.unit_price)+' = '+money(x.line_total)).join('\\n')||'Item belum tersedia');
+ });
+ document.querySelectorAll('[data-qsave]').forEach(b=>b.onclick=async()=>{
+  const status=document.querySelector('[data-qstatus="'+b.dataset.qsave+'"]').value;
+  const {error}=await db.from('crm_quotations').update({status,updated_at:new Date().toISOString()}).eq('id',b.dataset.qsave);
+  if(error){show('Gagal memperbarui status: '+error.message);return}
+  show('Status penawaran diperbarui. Progress registrasi mengikuti status proses.');
+  await loadQuotes();
+ });
+}
+window.page=function(p){const q=$('quoteModule');if(p!=='quotes'&&q)q.style.display='none';if(p==='quotes'){renderQuotes();return}prevPage(p)};
 })();
