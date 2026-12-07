@@ -10,7 +10,7 @@
  const api={
   async list(moduleKey){
    if(!allowed.has(moduleKey))throw new Error('Module tidak didukung adapter.');
-   const {data,error}=await window.db.from(TABLE).select('id,module_key,record_key,payload,created_by,updated_by,created_at,updated_at').eq('module_key',moduleKey).order('updated_at',{ascending:false});
+   const {data,error}=await db.from(TABLE).select('id,module_key,record_key,payload,created_by,updated_by,created_at,updated_at').eq('module_key',moduleKey).order('updated_at',{ascending:false});
    if(error)throw error;return data||[];
   },
   async get(moduleKey,id){
@@ -20,7 +20,7 @@
   async create(moduleKey,recordKey,payload){
    if(!allowed.has(moduleKey))throw new Error('Module tidak didukung adapter.');
    const key=cleanKey(recordKey);if(!key)throw new Error('Kode/nama data wajib diisi.');
-   const {data,error}=await window.db.from(TABLE).insert({module_key:moduleKey,record_key:key,payload:payload||{},created_by:window.user.id,updated_by:window.user.id}).select('*').single();
+   const {data,error}=await window.db.from(TABLE).insert({module_key:moduleKey,record_key:key,payload:payload||{},created_by:user.id,updated_by:window.user.id}).select('*').single();
    if(error)throw error;return data;
   },
   async update(id,moduleKey,recordKey,payload){
